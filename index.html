@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AUREX GT</title>
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif;
+        }
+        html{
+            scroll-behavior:smooth;
+        }
+        body{
+            background:#000;
+            color:#fff;
+            overflow-x:hidden;
+        }
+        .hero{
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            text-align:center;
+            background: linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.65)), url("https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?q=80&w=2400");
+            background-size:cover;
+            background-position:center;
+        }
+        .hero-content{
+            animation:fadeUp 1.2s ease;
+        }
+        .hero h1{
+            font-size:clamp(4rem,10vw,8rem);
+            letter-spacing:4px;
+        }
+        .hero p{
+            margin-top:15px;
+            font-size:1.3rem;
+            opacity:.85;
+        }
+        .btn{
+            display:inline-block;
+            margin-top:35px;
+            padding:16px 40px;
+            border-radius:999px;
+            background:white;
+            color:black;
+            text-decoration:none;
+            font-weight:600;
+            transition:.3s;
+        }
+        .btn:hover{
+            transform:scale(1.05);
+        }
+        .section{
+            padding:120px 20px;
+            max-width:1400px;
+            margin:auto;
+        }
+        .title{
+            font-size:clamp(2rem,5vw,4rem);
+            text-align:center;
+            margin-bottom:60px;
+        }
+        .specs{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+            gap:25px;
+        }
+        .card{
+            background:#111;
+            padding:40px;
+            border-radius:24px;
+            text-align:center;
+            transition:.4s;
+        }
+        .card:hover{
+            transform:translateY(-10px);
+        }
+        .card h2{
+            font-size:3rem;
+            margin-bottom:10px;
+        }
+        .card p{
+            opacity:.7;
+        }
+        .showcase{
+            height:90vh;
+            background: linear-gradient(rgba(0,0,0,.2),rgba(0,0,0,.4)), url("https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=2400");
+            background-size:cover;
+            background-position:center;
+            display:flex;
+            align-items:center;
+            padding-left:10%;
+        }
+        .showcase-box{
+            max-width:500px;
+            backdrop-filter:blur(12px);
+            background:rgba(0,0,0,.25);
+            padding:40px;
+            border-radius:24px;
+        }
+        .showcase h2{
+            font-size:3rem;
+            margin-bottom:15px;
+        }
+        .gallery{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+            gap:20px;
+        }
+        .gallery img{
+            width:100%;
+            height:350px;
+            object-fit:cover;
+            border-radius:24px;
+            transition:.4s;
+        }
+        .gallery img:hover{
+            transform:scale(1.03);
+        }
+        .cta{
+            height:100vh;
+            display:flex;
+            flex-direction:column;
+            justify-content:center;
+            align-items:center;
+            text-align:center;
+        }
+        .cta h2{
+            font-size:clamp(3rem,8vw,6rem);
+        }
+        .cta p{
+            margin-top:15px;
+            font-size:1.2rem;
+            opacity:.8;
+        }
+        .reveal{
+            opacity:0;
+            transform:translateY(60px);
+            transition:1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active{
+            opacity:1;
+            transform:translateY(0);
+        }
+        @keyframes fadeUp{
+            from{ opacity:0; transform:translateY(40px); }
+            to{ opacity:1; transform:translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>AUREX GT</h1>
+            <p>Скорость обрела форму.</p>
+            <a href="#specs" class="btn">Explore</a>
+        </div>
+    </section>
+
+    <section id="specs" class="section reveal">
+        <h2 class="title">Производительность</h2>
+        <div class="specs">
+            <div class="card">
+                <h2 data-target="1200">0</h2>
+                <p>Лошадиных сил</p>
+            </div>
+            <div class="card">
+                <h2 data-target="2.7">0</h2>
+                <p>0–100 км/ч</p>
+            </div>
+            <div class="card">
+                <h2 data-target="412">0</h2>
+                <p>Максимальная скорость</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="showcase">
+        <div class="showcase-box">
+            <h2>Интерьер без компромиссов</h2>
+            <p>Карбон. Алькантара. Алюминий. Только материалы, которые заслужили своё место.</p>
+        </div>
+    </section>
+
+    <section class="section reveal">
+        <h2 class="title">Галерея</h2>
+        <div class="gallery">
+            <img src="https://images.unsplash.com/photo-1553440569-bcc63803a83d?q=80&w=1600" alt="Спортивный автомобиль AUREX GT на треке">
+            <img src="https://images.unsplash.com/photo-1502877338535-766e1452684a?q=80&w=1600" alt="Профиль кузова купе">
+            <img src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?q=80&w=1600" alt="Детали фар и радиаторной решетки">
+        </div>
+    </section>
+
+    <section class="cta">
+        <h2>Не просто транспорт.</h2>
+        <h2>Заявление.</h2>
+        <p>Будущее начинается сегодня.</p>
+        <a href="#" class="btn">Reserve Now</a>
+    </section>
+
+    <script>
+        // 1. Оптимизированная анимация появления блоков через IntersectionObserver
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("active");
+                    revealObserver.unobserve(entry.target); // Предотвращает лишние срабатывания
+                }
+            });
+        }, { threshold: 0.15 });
+
+        document.querySelectorAll(".reveal").forEach(el => revealObserver.observe(el));
+
+        // 2. Плавные счётчики цифр
+        const counters = document.querySelectorAll("[data-target]");
+        const counterObserver = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                
+                const el = entry.target;
+                const target = Number(el.dataset.target);
+                const duration = 1500; // Фиксированное время анимации в мс
+                const startTime = performance.now();
+                const isFloat = target % 1 !== 0;
+
+                function updateNumber(currentTime) {
+                    const elapsedTime = currentTime - startTime;
+                    const progress = Math.min(elapsedTime / duration, 1);
+                    
+                    // Плавная функция замедления (Ease Out)
+                    const easeProgress = 1 - Math.pow(1 - progress, 3); 
+                    const current = easeProgress * target;
+
+                    el.textContent = isFloat ? current.toFixed(1) : Math.floor(current);
+
+                    if (progress < 1) {
+                        requestAnimationFrame(updateNumber);
+                    } else {
+                        el.textContent = isFloat ? target.toFixed(1) : target;
+                    }
+                }
+
+                requestAnimationFrame(updateNumber);
+                counterObserver.unobserve(el);
+            });
+        }, { threshold: 0.5 });
+
+        counters.forEach(el => counterObserver.observe(el));
+    </script>
+</body>
+</html>
